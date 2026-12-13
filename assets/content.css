@@ -1,0 +1,62 @@
+/* FreeSSM — impaginazione degli appunti (app e PDF). Stile «banca dati d'esame»: filetti, tabelle, angoli vivi. */
+.content { font-family: "Source Sans 3", -apple-system, "Segoe UI", Helvetica, Arial, sans-serif; font-size: var(--fs-read, 16.5px); line-height: 1.62; color: var(--fg, #1a1f2b); counter-reset: sec; }
+.content > :first-child { margin-top: 0; }
+.content h2 { counter-increment: sec; font-size: 1.32em; font-weight: 700; line-height: 1.25; margin: 1.9em 0 0.55em; padding-bottom: 6px; border-bottom: 1px solid var(--line, #d5d9e0); }
+.content h2::before { content: counter(sec) "."; display: inline-block; min-width: 1.6em; color: var(--fg3, #7d8597); font-weight: 600; }
+.content h3 { font-size: 1.06em; font-weight: 700; margin: 1.45em 0 0.35em; color: var(--acc, #24477f); }
+.content h4 { font-size: 1em; font-weight: 700; margin: 1.2em 0 0.25em; }
+.content p { margin: 0.6em 0; }
+.content ul, .content ol { margin: 0.5em 0; padding-left: 1.3em; }
+.content li { margin: 0.25em 0; }
+.content li::marker { color: var(--fg3, #7d8597); }
+.content li > ul, .content li > ol { margin: 0.15em 0; }
+.content strong { font-weight: 700; }
+.content em { font-style: italic; }
+.content code { font: 0.9em ui-monospace, "SF Mono", Menlo, monospace; }
+.content hr { border: 0; border-top: 1px solid var(--line, #d5d9e0); margin: 1.6em 0; }
+.content blockquote { margin: 0.9em 0; padding: 0 0 0 1em; border-left: 3px solid var(--line, #d5d9e0); color: var(--fg2, #4a5263); }
+.content a { color: var(--acc, #24477f); }
+.content mark { background: #ffe8a3; color: inherit; }
+
+/* tabelle */
+.content .tbl { overflow-x: auto; margin: 1.1em 0 1.3em; border: 1px solid var(--line, #d5d9e0); background: var(--card, #fff); }
+.content table { border-collapse: collapse; width: 100%; font-size: 0.89em; line-height: 1.42; }
+.content th { text-align: left; font-weight: 700; padding: 7px 10px; vertical-align: bottom; background: var(--thead, #eef1f6); border-bottom: 1px solid var(--line, #d5d9e0); }
+.content td { padding: 7px 10px; border-bottom: 1px solid var(--line2, #e9ecf1); vertical-align: top; }
+.content tr:last-child td { border-bottom: 0; }
+.content td strong { font-weight: 700; }
+
+/* figure e schemi */
+.content .fig { margin: 1.5em 0; padding: 10px; border: 1px solid var(--line, #d5d9e0); background: var(--card, #fff); }
+.content .fig img { display: block; max-width: 100%; max-height: 480px; margin: 0 auto; background: #fff; }
+.content figcaption { font-size: 0.84em; line-height: 1.45; color: var(--fg2, #4a5263); margin: 8px 0 0; }
+.content figcaption .credit { display: block; font-size: 0.9em; color: var(--fg3, #7d8597); margin-top: 2px; }
+.content .diagram { margin: 1.5em 0; padding: 14px; background: #fff; border: 1px solid var(--line, #d5d9e0); text-align: center; overflow-x: auto; }
+.content .diagram svg { max-width: 100%; height: auto; }
+.content .diagram svg, .content .diagram svg * { font-family: "Source Sans 3", -apple-system, Helvetica, Arial, sans-serif !important; }
+
+/* riquadri: bordo, intestazione su fascia */
+.box { margin: 1.2em 0; border: 1px solid var(--line, #d5d9e0); background: var(--card, #fff); font-size: 0.97em; }
+.box > :not(.box-t) { margin-left: 14px; margin-right: 14px; }
+.box > :nth-child(2) { margin-top: 10px; }
+.box > :last-child { margin-bottom: 12px; }
+.box-t { font-family: "Source Sans 3", -apple-system, Helvetica, Arial, sans-serif; font-size: 0.82em; font-weight: 700; padding: 6px 14px; background: var(--card2, #f5f7fa); border-bottom: 1px solid var(--line, #d5d9e0); color: var(--fg2, #4a5263); }
+.box-sintesi { border-color: var(--acc-line, #b9c8e2); }
+.box-sintesi .box-t { background: var(--acc-soft, #e8eef8); color: var(--acc, #24477f); border-color: var(--acc-line, #b9c8e2); }
+.box-definizione .box-t { color: var(--fg, #1a1f2b); }
+.box-ricorda { border-color: var(--ok-line, #b7d7bf); }
+.box-ricorda .box-t { background: var(--ok-soft, #e6f2e9); color: var(--ok, #2c7a3f); border-color: var(--ok-line, #b7d7bf); }
+.box-attenzione { border-color: var(--bad-line, #efc2bd); }
+.box-attenzione .box-t { background: var(--bad-soft, #fbe9e7); color: var(--bad, #c4302b); border-color: var(--bad-line, #efc2bd); }
+.box-caso .box-t { color: var(--acc, #24477f); }
+.box-algoritmo .box-t { color: var(--acc, #24477f); }
+.box-norma .box-t { color: var(--fg, #1a1f2b); }
+
+/* riepilogo finale «Da ricordare» */
+.recap { margin: 2.2em 0 0; border: 1px solid var(--line, #d5d9e0); background: var(--card, #fff); }
+.recap h2.recap-t { counter-increment: none; margin: 0; padding: 9px 14px; font-size: 1.05em; border: 0; border-bottom: 1px solid var(--ok-line, #b7d7bf); background: var(--ok-soft, #e6f2e9); color: var(--ok, #2c7a3f); }
+.recap h2.recap-t::before { content: none; }
+.recap .recap-part { padding: 4px 16px 6px; }
+.recap .recap-part > h4 { margin: 0 -16px 6px; padding: 7px 16px; font-size: 0.9em; font-weight: 700; color: var(--bad, #c4302b); background: var(--bad-soft, #fbe9e7); border-top: 1px solid var(--bad-line, #efc2bd); border-bottom: 1px solid var(--bad-line, #efc2bd); }
+.recap .recap-part ul { margin: 0.4em 0 0.6em; }
+.recap .recap-part.trap { padding-top: 0; }
